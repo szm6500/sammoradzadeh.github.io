@@ -9,19 +9,19 @@
     {
       "id": "projects",
       "label": "Projects",
-      "title": "Projects · Sam Moradzadeh",
+      "title": "Projects: LLM Tools & Data Systems · Sam Moradzadeh",
       "description": "Systems, data pipelines, and mixed-methods studies across healthcare, enterprise, and intelligence analytics."
     },
     {
       "id": "publications",
       "label": "Publications",
-      "title": "Publications · Sam Moradzadeh",
+      "title": "Publications: Human-AI, Games & Digital Health · Sam Moradzadeh",
       "description": "Papers by Sam Moradzadeh on human-AI collaboration, games and player experience, and digital health, with PDFs and citations."
     },
     {
       "id": "about",
       "label": "About",
-      "title": "About · Sam Moradzadeh",
+      "title": "About Sam Moradzadeh · Informatics Ph.D. Candidate, Penn State",
       "description": "Background, working approach and interests of Sam Moradzadeh, a Ph.D. candidate in Informatics at Penn State."
     }
   ],

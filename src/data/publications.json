@@ -18,7 +18,7 @@
     "acceptanceRate": "18%",
     "pdf": "assets/papers/moradzadeh-2025-fake-game-but-real-play.pdf",
     "dataset": "",
-    "bibtex": "@article{moradzadeh2025fake,\n  author = {Moradzadeh, Sam and Oh, Jeffrey Seihoon and Gui, Xinning and Kou, Yubo},\n  title = {Fake Game but Real Play: Exploring Player Motivations and Coping Strategies with Fake Games},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  volume = {9},\n  note = {CHI PLAY, Article 321},\n  year = {2025}\n}",
+    "bibtex": "@article{moradzadeh2025fake,\n  author = {Moradzadeh, Sam and Oh, Jeffrey Seihoon and Gui, Xinning and Kou, Yubo},\n  title = {Fake Game but Real Play: Exploring Player Motivations and Coping Strategies with Fake Games},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  volume = {9},\n  number = {6},\n  note = {CHI PLAY, Article 321},\n  doi = {10.1145/3748616},\n  year = {2025}\n}",
     "awards": []
   },
   {
@@ -40,7 +40,7 @@
     "acceptanceRate": "18%",
     "pdf": "assets/papers/zhang-2025-predatory-monetization-user-generated-games.pdf",
     "dataset": "",
-    "bibtex": "@article{zhang2025predatory,\n  author = {Zhang, Zinan and Moradzadeh, Sam and Gui, Xinning and Kou, Yubo},\n  title = {More Than Just Microtransactions: Predatory Monetization in User-Generated Games},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  volume = {9},\n  note = {CHI PLAY, Article 322},\n  year = {2025}\n}",
+    "bibtex": "@article{zhang2025predatory,\n  author = {Zhang, Zinan and Moradzadeh, Sam and Gui, Xinning and Kou, Yubo},\n  title = {More Than Just Microtransactions: Predatory Monetization in User-Generated Games},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  volume = {9},\n  number = {6},\n  note = {CHI PLAY, Article 322},\n  doi = {10.1145/3748626},\n  year = {2025}\n}",
     "awards": []
   },
   {
@@ -62,7 +62,7 @@
     "acceptanceRate": "23%",
     "pdf": "assets/papers/moradzadeh-2024-fake-games-mixed-methods.pdf",
     "dataset": "",
-    "bibtex": "@inproceedings{moradzadeh2024unpacking,\n  author = {Moradzadeh, Sam and Kou, Yubo},\n  title = {\"Wow Another Fake Game from YouTube Ad\": Unpacking Fake Games Through a Mixed-Methods Investigation},\n  booktitle = {Proceedings of the 2024 Annual Symposium on Computer-Human Interaction in Play},\n  year = {2024}\n}",
+    "bibtex": "@article{moradzadeh2024unpacking,\n  author = {Moradzadeh, Sam and Kou, Yubo},\n  title = {\"Wow Another Fake Game from YouTube Ad\": Unpacking Fake Games Through a Mixed-Methods Investigation},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  volume = {8},\n  number = {CHI PLAY},\n  doi = {10.1145/3677115},\n  year = {2024}\n}",
     "awards": ["Best Paper Honorable Mention Award"]
   },
   {
@@ -84,7 +84,7 @@
     "acceptanceRate": "23%",
     "pdf": "assets/papers/moradzadeh-2024-harmful-design-roblox.pdf",
     "dataset": "",
-    "bibtex": "@inproceedings{zhang2024harmful,\n  author = {Zhang, Zinan and Moradzadeh, Sam and Gui, Xinning and Kou, Yubo},\n  title = {Harmful Design in User-Generated Games and its Ethical and Governance Challenges: An Investigation of Design Co-Ideation of Game Creators on Roblox},\n  booktitle = {Proceedings of the 2024 Annual Symposium on Computer-Human Interaction in Play},\n  year = {2024}\n}",
+    "bibtex": "@article{zhang2024harmful,\n  author = {Zhang, Zinan and Moradzadeh, Sam and Gui, Xinning and Kou, Yubo},\n  title = {Harmful Design in User-Generated Games and its Ethical and Governance Challenges: An Investigation of Design Co-Ideation of Game Creators on Roblox},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  volume = {8},\n  number = {CHI PLAY},\n  doi = {10.1145/3677076},\n  year = {2024}\n}",
     "awards": ["Best Paper Honorable Mention Award"]
   },
   {
@@ -105,7 +105,7 @@
     },
     "pdf": "assets/papers/moradzadeh-2024-toxicity-by-game-design.pdf",
     "dataset": "",
-    "bibtex": "@inproceedings{zhang2024toxicity,\n  author = {Zhang, Zinan and Moradzadeh, Sam and Woan, Andrew and Kou, Yubo},\n  title = {Toxicity by Game Design: How Players Perceive the Influence of Game Design on Toxicity},\n  booktitle = {Proceedings of the 2024 Annual Symposium on Computer-Human Interaction in Play},\n  year = {2024}\n}",
+    "bibtex": "@article{zhang2024toxicity,\n  author = {Zhang, Zinan and Moradzadeh, Sam and Woan, Andrew and Kou, Yubo},\n  title = {Toxicity by Game Design: How Players Perceive the Influence of Game Design on Toxicity},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  volume = {8},\n  number = {CHI PLAY},\n  doi = {10.1145/3677110},\n  year = {2024}\n}",
     "awards": []
   },
   {
@@ -127,7 +127,7 @@
     "acceptanceRate": "26.4%",
     "pdf": "assets/papers/moradzadeh-2024-trading-as-gambling.pdf",
     "dataset": "",
-    "bibtex": "@inproceedings{kou2024trading,\n  author = {Kou, Yubo and Moradzadeh, Sam and Gui, Xinning},\n  title = {Trading as Gambling: Social Investing and Financial Risks on the r/WallStreetBets Subreddit},\n  booktitle = {Proceedings of the CHI Conference on Human Factors in Computing Systems},\n  year = {2024}\n}",
+    "bibtex": "@inproceedings{kou2024trading,\n  author = {Kou, Yubo and Moradzadeh, Sam and Gui, Xinning},\n  title = {Trading as Gambling: Social Investing and Financial Risks on the r/WallStreetBets Subreddit},\n  booktitle = {Proceedings of the CHI Conference on Human Factors in Computing Systems},\n  doi = {10.1145/3613904.3642768},\n  year = {2024}\n}",
     "awards": []
   },
   {
@@ -180,7 +180,7 @@
     },
     "pdf": "assets/papers/moradzadeh-2025-video-game-research-in-cscw.pdf",
     "dataset": "",
-    "bibtex": "@article{moradzadeh2025state,\n  author = {Moradzadeh, Sam and Zhang, Zinan and Gui, Xinning and Kou, Yubo},\n  title = {The State of Video Game Research in Computer-Supported Cooperative Work -- A Systematic Literature Review},\n  journal = {Computer Supported Cooperative Work: The Journal of Collaborative Computing and Work Practices},\n  volume = {34},\n  number = {2},\n  pages = {587--638},\n  year = {2025}\n}",
+    "bibtex": "@article{moradzadeh2025state,\n  author = {Moradzadeh, Sam and Zhang, Zinan and Gui, Xinning and Kou, Yubo},\n  title = {The State of Video Game Research in Computer-Supported Cooperative Work -- A Systematic Literature Review},\n  journal = {Computer Supported Cooperative Work: The Journal of Collaborative Computing and Work Practices},\n  volume = {34},\n  number = {2},\n  pages = {587--638},\n  doi = {10.1007/s10606-025-09519-z},\n  year = {2025}\n}",
     "awards": []
   },
   {
@@ -197,7 +197,7 @@
     "highlights": ["Featured on the cover"],
     "pdf": "assets/papers/moradzadeh-2020-geometric-patterns-higher-dimensions.pdf",
     "dataset": "",
-    "bibtex": "@article{moradzadeh2020islamic,\n  author = {Moradzadeh, Sam and Nejad Ebrahimi, Ahad},\n  title = {Islamic Geometric Patterns in Higher Dimensions},\n  journal = {Nexus Network Journal: Architecture and Mathematics},\n  volume = {22},\n  number = {3},\n  pages = {777--798},\n  year = {2020}\n}",
+    "bibtex": "@article{moradzadeh2020islamic,\n  author = {Moradzadeh, Sam and Nejad Ebrahimi, Ahad},\n  title = {Islamic Geometric Patterns in Higher Dimensions},\n  journal = {Nexus Network Journal: Architecture and Mathematics},\n  volume = {22},\n  number = {3},\n  pages = {777--798},\n  doi = {10.1007/s00004-020-00486-0},\n  year = {2020}\n}",
     "awards": []
   },
   {

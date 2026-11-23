@@ -52,10 +52,16 @@ function person(siteUrl) {
     knowsAbout: [
       "Human-Computer Interaction",
       "Human-Centered AI",
+      "Human-AI Collaboration",
       "Large Language Models",
+      "Retrieval-Augmented Generation",
       "Decision-Support Systems",
       "Digital Health",
       "Behavioral Data Science",
+      "Behavioral Telemetry",
+      "Mixed-Methods Research",
+      "Computer-Supported Cooperative Work",
+      "Games User Research",
     ],
     sameAs,
   };

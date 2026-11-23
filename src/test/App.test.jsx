@@ -148,7 +148,9 @@ it("routes tabs, supports arrow navigation, and responds to browser history", as
   expect(projects()).not.toHaveAttribute("hidden");
   expect(home()).toHaveAttribute("hidden");
   expect(window.location.pathname).toBe("/projects/");
-  expect(document.title).toBe("Projects · Sam Moradzadeh");
+  expect(document.title).toBe(
+    "Projects: LLM Tools & Data Systems · Sam Moradzadeh",
+  );
   await user.keyboard("{End}");
   expect(screen.getByRole("tab", { name: "About" })).toHaveFocus();
   expect(document.getElementById("about")).not.toHaveAttribute("hidden");
