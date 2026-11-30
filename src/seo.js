@@ -60,8 +60,10 @@ function person(siteUrl) {
       "Behavioral Data Science",
       "Behavioral Telemetry",
       "Mixed-Methods Research",
+      "LLM-Based Decision Support",
       "Computer-Supported Cooperative Work",
-      "Games User Research",
+      "Online Safety",
+      "Deceptive Design",
     ],
     sameAs,
   };
