@@ -54,3 +54,21 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      SITE: https://www.sammoradzadeh.me
+      INDEXNOW_KEY: 7d7c1677bde29f81f021171b22ecc0fe
+    steps:
+      - name: Submit sitemap URLs
+        run: |
+          sleep 30
+          urls=$(curl -fsS "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | cut -c6- | jq -R . | jq -sc .)
+          jq -n --arg host "${SITE#https://}" --arg key "$INDEXNOW_KEY" \
+            --arg loc "$SITE/$INDEXNOW_KEY.txt" --argjson urls "$urls" \
+            '{host: $host, key: $key, keyLocation: $loc, urlList: $urls}' \
+            | curl -fsS -o /dev/null -w '%{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+                -H 'Content-Type: application/json; charset=utf-8' --data @-
