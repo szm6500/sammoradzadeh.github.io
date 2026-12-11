@@ -5,7 +5,6 @@ import Icon from "./Icon";
 import PortraitPlaceholder from "./PortraitPlaceholder";
 import { resourceUrl } from "../utils/urls";
 
-/** The personal header replaces the decorative Home banner. */
 export default function ProfileHeader({ active = true }) {
   const Heading = active ? "h1" : "h2";
   const [photoFailed, setPhotoFailed] = useState(false);
@@ -18,7 +17,9 @@ export default function ProfileHeader({ active = true }) {
           <img
             src={photo}
             alt={`Portrait of ${profile.name}`}
-            className="h-full w-full object-cover"
+            width="800"
+            height="800"
+            fetchPriority="high"
             onError={() => setPhotoFailed(true)}
           />
         ) : (
@@ -29,7 +30,6 @@ export default function ProfileHeader({ active = true }) {
         )}
       </div>
       <div className="profile-header-details">
-        {/* <p className="eyebrow profile-header-eyebrow">Research profile</p> */}
         <Heading className="profile-name">{profile.name}</Heading>
         <p className="profile-role">
           {profile.role.map((line, index) => (
@@ -52,6 +52,7 @@ export default function ProfileHeader({ active = true }) {
                 : value,
               { email: social.key === "email" },
             );
+            const external = Boolean(href && social.key !== "email");
             return (
               <a
                 className="social-link"
@@ -60,20 +61,14 @@ export default function ProfileHeader({ active = true }) {
                 aria-disabled={!href || undefined}
                 aria-label={`${social.label}${href ? "" : ", link forthcoming"}`}
                 title={`${social.label}${href ? "" : " link forthcoming"}`}
-                target={href && social.key !== "email" ? "_blank" : undefined}
-                rel="noopener noreferrer"
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
               >
                 <Icon name={social.icon} />
               </a>
             );
           })}
         </div>
-        {profile.tagline && (
-          <p className="profile-note">
-            <span className="status-dot" aria-hidden="true" />
-            {profile.tagline}
-          </p>
-        )}
       </div>
     </section>
   );

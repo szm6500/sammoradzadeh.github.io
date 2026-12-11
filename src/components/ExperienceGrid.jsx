@@ -3,25 +3,7 @@ import copy from "../data/copy.json";
 import OrganizationBadge from "./OrganizationBadge";
 import SectionHeading from "./SectionHeading";
 import { tabPath } from "../utils/routes";
-
-const organizationMarks = {
-  "experience-whil": {
-    src: "/assets/logos/wellbeing-health-innovation-lab.png",
-    monogram: "PSU",
-  },
-  "experience-las": {
-    src: "/assets/logos/laboratory-for-analytic-sciences.png",
-    monogram: "LAS",
-  },
-  "experience-wtw": {
-    src: "/assets/logos/willis-towers-watson.jpg",
-    monogram: "WTW",
-  },
-  "experience-cie": {
-    src: "/assets/logos/penn-state-icds.jpg",
-    monogram: "PSU",
-  },
-};
+import { projectVisuals } from "../utils/projectVisuals";
 
 export default function ExperienceGrid({ pulseId }) {
   return (
@@ -34,7 +16,7 @@ export default function ExperienceGrid({ pulseId }) {
       />
       <div className="experience-grid">
         {experience.map((item) => {
-          const mark = organizationMarks[item.id];
+          const mark = projectVisuals[item.projectId];
           return (
             <article
               key={item.id}
@@ -44,13 +26,13 @@ export default function ExperienceGrid({ pulseId }) {
             >
               <a
                 className="experience-row-link"
-                href={tabPath("projects")}
+                href={`${tabPath("projects")}#${item.projectId}`}
                 aria-label={`View ${item.org} project details`}
               >
                 <div className="experience-row-topline">
                   <div className="experience-row-identity">
                     <OrganizationBadge
-                      src={mark.src}
+                      src={mark.logo}
                       label={item.org}
                       monogram={mark.monogram}
                     />

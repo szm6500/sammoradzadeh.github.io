@@ -17,7 +17,7 @@ function NewsList({ items }) {
                   key={index}
                   href={segment.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   {segment.text}
                 </a>

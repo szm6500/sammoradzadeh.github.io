@@ -1,11 +1,8 @@
-export default function MethodPills({ methods, activeMethod }) {
+export default function MethodPills({ methods }) {
   return (
     <div className="method-pills">
       {methods.map((method) => (
-        <span
-          className={`method-pill ${method === activeMethod ? "is-active" : ""}`}
-          key={method}
-        >
+        <span className="method-pill" key={method}>
           {method}
         </span>
       ))}

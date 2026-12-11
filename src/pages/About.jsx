@@ -20,7 +20,9 @@ function CarPhoto({ photo, onOpen }) {
       {!unavailable && (
         <img
           src={src}
-          alt={photo.caption}
+          alt=""
+          width="640"
+          height="640"
           loading="lazy"
           decoding="async"
           onError={() => setUnavailable(true)}

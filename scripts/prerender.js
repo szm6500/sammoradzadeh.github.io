@@ -17,8 +17,11 @@ for (const marker of ['<div id="root"></div>', "<title>"])
 
 const pageHtml = (page) =>
   template
-    .replace(/<title>.*?<\/title>/s, renderHead(page, siteUrl))
-    .replace('<div id="root"></div>', `<div id="root">${render(page)}</div>`);
+    .replace(/<title>.*?<\/title>/s, () => renderHead(page, siteUrl))
+    .replace(
+      '<div id="root"></div>',
+      () => `<div id="root">${render(page)}</div>`,
+    );
 
 for (const page of pages) {
   const html = pageHtml(page);

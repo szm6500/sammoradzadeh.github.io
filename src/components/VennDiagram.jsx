@@ -25,25 +25,30 @@ function publicationFilterHref(label, term) {
 export default function VennDiagram() {
   const [selectedPrimaryId, setSelectedPrimaryId] = useState(null);
   const [hoveredPrimaryId, setHoveredPrimaryId] = useState(null);
+  const [selectedSecondaryId, setSelectedSecondaryId] = useState(null);
   const [pointer, setPointer] = useState(null);
+
   const primaryId = selectedPrimaryId || hoveredPrimaryId;
   const primary = foundations.find((item) => item.id === primaryId);
-  const secondary =
-    primary && pointer
-      ? foundations
-          .filter((item) => item.id !== primary.id)
-          .sort(
-            (first, second) =>
-              Math.hypot(
-                pointer.x - first.geometry.cx,
-                pointer.y - first.geometry.cy,
-              ) -
-              Math.hypot(
-                pointer.x - second.geometry.cx,
-                pointer.y - second.geometry.cy,
-              ),
-          )[0]
-      : null;
+  const secondary = primary
+    ? selectedSecondaryId && selectedSecondaryId !== primary.id
+      ? foundations.find((item) => item.id === selectedSecondaryId)
+      : pointer
+        ? foundations
+            .filter((item) => item.id !== primary.id)
+            .sort(
+              (first, second) =>
+                Math.hypot(
+                  pointer.x - first.geometry.cx,
+                  pointer.y - first.geometry.cy,
+                ) -
+                Math.hypot(
+                  pointer.x - second.geometry.cx,
+                  pointer.y - second.geometry.cy,
+                ),
+            )[0]
+        : null
+    : null;
   const intersection =
     primary && secondary ? getIntersection(primary.id, secondary.id) : null;
   const windowPosition = intersection?.positions?.[primary?.id];
@@ -63,10 +68,27 @@ export default function VennDiagram() {
   function choosePrimary(id, nextPointer) {
     setSelectedPrimaryId((current) => (current === id ? null : id));
     setHoveredPrimaryId(id);
+    setSelectedSecondaryId(null);
     const foundation = foundations.find((item) => item.id === id);
     setPointer(
       nextPointer || { x: foundation.geometry.cx, y: foundation.geometry.cy },
     );
+  }
+
+  function chooseIntersection(item) {
+    const isSame =
+      selectedPrimaryId === item.ids[0] && selectedSecondaryId === item.ids[1];
+    if (isSame) {
+      setSelectedPrimaryId(null);
+      setHoveredPrimaryId(null);
+      setSelectedSecondaryId(null);
+      setPointer(null);
+      return;
+    }
+    setSelectedPrimaryId(item.ids[0]);
+    setHoveredPrimaryId(item.ids[0]);
+    setSelectedSecondaryId(item.ids[1]);
+    setPointer(null);
   }
 
   return (
@@ -81,6 +103,7 @@ export default function VennDiagram() {
         onPointerLeave={() => {
           if (!selectedPrimaryId) {
             setHoveredPrimaryId(null);
+            setSelectedSecondaryId(null);
             setPointer(null);
           }
         }}
@@ -91,10 +114,14 @@ export default function VennDiagram() {
             viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
             aria-labelledby="venn-title venn-desc"
             onPointerMove={(event) => {
-              if (event.pointerType !== "touch")
+              if (event.pointerType !== "touch" && !selectedSecondaryId) {
                 setPointer(pointerPosition(event));
+              }
             }}
-            onPointerDown={(event) => setPointer(pointerPosition(event))}
+            onPointerDown={(event) => {
+              setSelectedSecondaryId(null);
+              setPointer(pointerPosition(event));
+            }}
           >
             <title id="venn-title">{copy.research.svgTitle}</title>
             <desc id="venn-desc">{copy.research.svgDescription}</desc>
@@ -125,6 +152,7 @@ export default function VennDiagram() {
                   onPointerEnter={(event) => {
                     if (!selectedPrimaryId) {
                       setHoveredPrimaryId(item.id);
+                      setSelectedSecondaryId(null);
                       setPointer(
                         pointerPosition(
                           event,
@@ -136,6 +164,7 @@ export default function VennDiagram() {
                   onFocus={() => {
                     if (!selectedPrimaryId) {
                       setHoveredPrimaryId(item.id);
+                      setSelectedSecondaryId(null);
                       setPointer({
                         x: item.geometry.cx,
                         y: item.geometry.cy,
@@ -145,6 +174,7 @@ export default function VennDiagram() {
                   onBlur={() => {
                     if (!selectedPrimaryId) {
                       setHoveredPrimaryId(null);
+                      setSelectedSecondaryId(null);
                       setPointer(null);
                     }
                   }}
@@ -162,6 +192,19 @@ export default function VennDiagram() {
                     if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
                       choosePrimary(item.id);
+                    } else if (
+                      event.key === "ArrowLeft" ||
+                      event.key === "ArrowRight"
+                    ) {
+                      event.preventDefault();
+                      const others = foundations.filter(
+                        (other) => other.id !== item.id,
+                      );
+                      const next =
+                        event.key === "ArrowRight" ? others[1] : others[0];
+                      setSelectedPrimaryId(item.id);
+                      setHoveredPrimaryId(item.id);
+                      setSelectedSecondaryId(next.id);
                     }
                   }}
                 >
@@ -239,8 +282,6 @@ export default function VennDiagram() {
                           key={term}
                           className="foundation-term"
                           href={publicationFilterHref(group.label, term)}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           style={{ "--word-index": index }}
                           aria-label={`View publications about ${term}`}
                         >
@@ -254,6 +295,28 @@ export default function VennDiagram() {
             </article>
           )}
         </div>
+      </div>
+      <div
+        className="venn-intersections"
+        role="group"
+        aria-label="Research intersections"
+      >
+        {intersections.map((item) => {
+          const active = intersection?.foundation === item.foundation;
+          return (
+            <button
+              key={item.foundation}
+              type="button"
+              className={`venn-intersection-pill ${active ? "is-active" : ""}`}
+              style={{ "--pill-color": item.color }}
+              aria-pressed={active}
+              onClick={() => chooseIntersection(item)}
+            >
+              <span className="venn-pill-dot" aria-hidden="true" />
+              {item.foundation}
+            </button>
+          );
+        })}
       </div>
       <p className="venn-instruction">
         Select a circle, then move toward either neighboring circle to explore

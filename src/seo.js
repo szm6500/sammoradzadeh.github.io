@@ -16,7 +16,8 @@ const meta = (attribute, key, content) =>
 
 function summary(text, limit = 158) {
   if (text.length <= limit) return text;
-  return `${text.slice(0, text.lastIndexOf(" ", limit - 1))}…`;
+  const cut = text.lastIndexOf(" ", limit - 1);
+  return `${text.slice(0, cut > 0 ? cut : limit - 1)}…`;
 }
 
 const sameAs = [
@@ -118,8 +119,9 @@ function tabHead(tab, url, siteUrl) {
 function paperHead(paper, url, siteUrl) {
   const fields = bibtexFields(paper.bibtex);
   const authors = bibtexAuthors(paper.bibtex);
-  const pdf = paper.pdf.startsWith("assets/")
-    ? new URL(`${import.meta.env.BASE_URL}${paper.pdf}`, siteUrl).href
+  const pdfPath = paper.pdf?.replace(/^\//, "") || "";
+  const pdf = pdfPath.startsWith("assets/")
+    ? new URL(`${import.meta.env.BASE_URL}${pdfPath}`, siteUrl).href
     : "";
   const container = fields.journal
     ? ["citation_journal_title", fields.journal]
@@ -166,7 +168,10 @@ function paperHead(paper, url, siteUrl) {
           ? { "@id": `${siteUrl}#sam-moradzadeh` }
           : { "@type": "Person", name };
       }),
-      isPartOf: { "@type": "Periodical", name: container[1] },
+      isPartOf: {
+        "@type": fields.journal ? "Periodical" : "Book",
+        name: container[1],
+      },
       ...(pdf && { encoding: { "@type": "MediaObject", contentUrl: pdf } }),
       ...(fields.doi && { sameAs: `https://doi.org/${fields.doi}` }),
     },

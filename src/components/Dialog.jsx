@@ -18,9 +18,9 @@ export default function Dialog({
     if (!open) return;
     const trigger = document.activeElement;
     const dialog = dialogRef.current;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     document.body.classList.add("modal-open");
-    closeButton.current.focus();
+    closeButton.current?.focus();
     return () => {
       if (dialog.open) dialog.close();
       document.body.classList.remove("modal-open");
@@ -28,7 +28,7 @@ export default function Dialog({
     };
   }, [open]);
   function backdropClick(event) {
-    if (event.target !== dialogRef.current) return;
+    if (event.target !== dialogRef.current || event.detail === 0) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     if (
       event.clientX < bounds.left ||

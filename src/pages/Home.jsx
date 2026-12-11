@@ -10,6 +10,10 @@ import PublicationList from "../components/PublicationList";
 import SectionHeading from "../components/SectionHeading";
 import { tabPath } from "../utils/routes";
 
+const selectedPublications = publications
+  .filter((item) => item.selected)
+  .sort((a, b) => b.year - a.year);
+
 export default function Home({ active, pulseId, onCitation }) {
   return (
     <>
@@ -49,9 +53,7 @@ export default function Home({ active, pulseId, onCitation }) {
           link={copy.selectedPublications.link}
         />
         <PublicationList
-          publications={[...publications]
-            .sort((a, b) => b.year - a.year)
-            .slice(0, 4)}
+          publications={selectedPublications}
           pulseId={pulseId}
           onCitation={onCitation}
         />

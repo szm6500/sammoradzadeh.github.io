@@ -141,6 +141,53 @@ it("supports keyboard selection and clearing of SVG circles", () => {
   expect(hci).toHaveAttribute("aria-pressed", "false");
 });
 
+it("lets keyboard and click users reach all three Venn intersections including Applied AI Systems", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const applied = within(home()).getByRole("button", {
+    name: "Applied AI Systems",
+  });
+  await user.click(applied);
+  expect(applied).toHaveAttribute("aria-pressed", "true");
+  expect(home()).toHaveTextContent("Clinical Reasoning");
+  const svg = home().querySelector(".foundation-venn");
+  const moveEvent = new MouseEvent("pointermove", {
+    bubbles: true,
+    clientX: 160,
+    clientY: 60,
+  });
+  Object.defineProperty(moveEvent, "pointerType", { value: "mouse" });
+  fireEvent(svg, moveEvent);
+  expect(home()).toHaveTextContent("Clinical Reasoning");
+  const ragLink = within(home()).getByRole("link", {
+    name: "View publications about RAG",
+  });
+  expect(ragLink).not.toHaveAttribute("target");
+  await user.click(ragLink);
+  expect(document.getElementById("publications")).not.toHaveAttribute("hidden");
+  expect(document.getElementById("publications")).toHaveTextContent(
+    "Generative AI for Clinician-Supported Exposure Therapy",
+  );
+});
+
+it("displays the four curated selected publications on Home and links experience rows to matching projects", () => {
+  render(<App />);
+  const selectedTitles = [
+    ...home().querySelectorAll(".publications-section .publication-title"),
+  ].map((node) => node.textContent);
+  expect(selectedTitles).toEqual([
+    "“I Am the Gatekeeper”: Clinician Visions of AI Collaboration in Exposure Therapy",
+    "Fake Game but Real Play: Exploring Player Motivations and Coping Strategies with Fake Games",
+    "The State of Video Game Research in Computer-Supported Cooperative Work – A Systematic Literature Review",
+    "“Wow another fake game from YouTube ad”: Unpacking Fake Games Through a Mixed-Methods Investigation",
+  ]);
+  expect(
+    within(home()).getByRole("link", {
+      name: "View Wellbeing & Health Innovation Lab (Penn State) project details",
+    }),
+  ).toHaveAttribute("href", "/projects/#whi-clinical-ai");
+});
+
 it("routes tabs, supports arrow navigation, and responds to browser history", async () => {
   const user = userEvent.setup();
   render(<App />);
@@ -222,6 +269,11 @@ it("gives each paper with an abstract its own page and Scholar tags", () => {
     "href",
     "/assets/papers/moradzadeh-2025-fake-game-but-real-play.pdf",
   );
+  expect(screen.getByRole("link", { name: "DOI" })).toHaveAttribute(
+    "href",
+    "https://doi.org/10.1145/3748616",
+  );
+  expect(screen.getByText("18% acceptance rate")).toBeInTheDocument();
   expect(papers).toHaveLength(12);
   expect(pages.map((page) => page.path)).toContain(
     "/publications/fake-game-real-play/",
@@ -260,6 +312,11 @@ it("exposes a keyboard-accessible mobile navigation menu", async () => {
   expect(menuButton).toHaveAttribute("aria-expanded", "true");
   expect(menuButton).toHaveAccessibleName("Close navigation menu");
 
+  await user.keyboard("{Escape}");
+  expect(menuButton).toHaveAttribute("aria-expanded", "false");
+  expect(menuButton).toHaveFocus();
+
+  await user.click(menuButton);
   await user.click(screen.getByRole("tab", { name: "Projects" }));
   expect(menuButton).toHaveAttribute("aria-expanded", "false");
 });

@@ -18,7 +18,7 @@ export default function RichText({ segments }) {
     return (
       <Fragment key={index}>
         {segment.href ? (
-          <a href={segment.href} target="_blank" rel="noreferrer">
+          <a href={segment.href} target="_blank" rel="noopener noreferrer">
             {content}
           </a>
         ) : (

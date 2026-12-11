@@ -4,13 +4,19 @@ import Sidebar from "../components/Sidebar";
 import Footer from "../components/Footer";
 import CitationDialog from "../components/CitationDialog";
 import Icon from "../components/Icon";
-import { AuthorList } from "../components/PublicationList";
+import {
+  AuthorList,
+  PublicationRecognition,
+} from "../components/PublicationList";
+import { bibtexFields } from "../utils/bibtex";
 import { resourceUrl } from "../utils/urls";
 import { tabPath } from "../utils/routes";
 
 export default function Paper({ publication }) {
   const [citation, setCitation] = useState(null);
   const pdf = resourceUrl(publication.pdf);
+  const { doi } = bibtexFields(publication.bibtex);
+  const doiUrl = doi ? `https://doi.org/${doi}` : "";
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -35,10 +41,27 @@ export default function Paper({ publication }) {
               <AuthorList authors={publication.authors} />
             </p>
             <p className="paper-published">{publication.takeaway}</p>
+            <PublicationRecognition publication={publication} />
             <div className="paper-actions">
               {pdf && (
-                <a className="resource-link" href={pdf}>
+                <a
+                  className="resource-link"
+                  href={pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   PDF
+                  <Icon name="arrow-up-right" />
+                </a>
+              )}
+              {doiUrl && (
+                <a
+                  className="resource-link"
+                  href={doiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  DOI
                   <Icon name="arrow-up-right" />
                 </a>
               )}

@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "format": "prettier --write src index.html *.js *.json .github/workflows/*.yml README.md"
+    "format": "prettier --write src scripts index.html vite.config.js package.json .github/workflows/*.yml README.md"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -20,14 +20,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.8",
     "@vitejs/plugin-react": "^6.1.2",
     "jsdom": "^26.1.0",
     "prettier": "^3.9.10",
-    "tailwindcss": "^4.3.3",
     "vite": "^8.3.5",
     "vitest": "^5.0.5"
   }

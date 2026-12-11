@@ -7,35 +7,9 @@ import OrganizationBadge from "../components/OrganizationBadge";
 import MethodPills from "../components/MethodPills";
 import Icon from "../components/Icon";
 import Dialog from "../components/Dialog";
+import { projectVisuals } from "../utils/projectVisuals";
 
-const projectVisuals = {
-  "wtw-analytics-ai": {
-    color: "amber",
-    artwork: "wtw",
-    logo: "/assets/logos/willis-towers-watson.jpg",
-    monogram: "WTW",
-  },
-  "las-workflow-modeling": {
-    color: "teal",
-    artwork: "las",
-    logo: "/assets/logos/laboratory-for-analytic-sciences.png",
-    monogram: "LAS",
-  },
-  "whi-clinical-ai": {
-    color: "indigo",
-    artwork: "whil",
-    logo: "/assets/logos/wellbeing-health-innovation-lab.png",
-    monogram: "PSU",
-  },
-  "cie-vr-systems": {
-    color: "slate",
-    artwork: "cie",
-    logo: "/assets/logos/penn-state-icds.jpg",
-    monogram: "PSU",
-  },
-};
-
-export default function Projects({ active }) {
+export default function Projects({ active, pulseId }) {
   const [project, setProject] = useState(null);
 
   return (
@@ -47,7 +21,12 @@ export default function Projects({ active }) {
         {projects.map((item, index) => {
           const visual = projectVisuals[item.id];
           return (
-            <article className="project-card" key={item.id}>
+            <article
+              className={`project-card ${pulseId === item.id ? "anchor-pulse" : ""}`}
+              key={item.id}
+              id={item.id}
+              tabIndex={-1}
+            >
               <div className={`project-visual ${visual.color}`}>
                 <span className="project-number">
                   PROJECT / {String(index + 1).padStart(2, "0")}
@@ -69,7 +48,7 @@ export default function Projects({ active }) {
                   {item.role} · {item.timeline}
                 </p>
                 <p>{item.summary}</p>
-                <MethodPills methods={item.techStack.slice(0, 3)} />
+                <MethodPills methods={item.techStack} />
                 <button
                   className="project-open"
                   onClick={() => setProject(item)}
@@ -110,7 +89,7 @@ export default function Projects({ active }) {
             <li key={bullet}>{bullet}</li>
           ))}
         </ul>
-        <MethodPills methods={project ? project.techStack.slice(0, 3) : []} />
+        <MethodPills methods={project ? project.techStack : []} />
       </Dialog>
     </>
   );

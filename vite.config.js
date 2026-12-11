@@ -1,11 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
+
+const base = (process.env.VITE_BASE_PATH || "/").replace(/\/?$/, "/");
 
 export default defineConfig({
-  // configure-pages supplies the repository path in CI; local development uses /.
-  base: process.env.VITE_BASE_PATH || "/",
-  plugins: [react(), tailwindcss()],
+  base,
+  plugins: [react()],
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.js",

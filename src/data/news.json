@@ -83,7 +83,7 @@
         { "text": "Selected to attend " },
         { "text": "HCIC", "href": "https://hcic.org/" },
         {
-          "text": " in Estes Park, Colorado. Let’s connect if you’ll be attending!"
+          "text": " in Estes Park, Colorado."
         }
       ]
     },
@@ -106,7 +106,7 @@
           "isoDate": "2025-12",
           "content": [
             {
-              "text": "Successfully passed my comprehensive exam and officially became a PhD candidate!"
+              "text": "Successfully passed my comprehensive exam and officially became a Ph.D. candidate!"
             }
           ]
         },
@@ -296,7 +296,7 @@
           "content": [
             { "text": "Successfully passed my oral and written " },
             {
-              "text": "PhD Qualifying Exam",
+              "text": "Ph.D. Qualifying Exam",
               "href": "https://gradschool.psu.edu/graduate-education-policies/gcac/gcac-600/gcac-604-qualifying-exam"
             },
             { "text": "." }
@@ -320,7 +320,7 @@
           "date": "Aug 2023",
           "isoDate": "2023-08",
           "content": [
-            { "text": "Started my PhD program in " },
+            { "text": "Started my Ph.D. program in " },
             {
               "text": "Informatics, specializing in Human-Computer Interaction",
               "href": "https://ist.psu.edu/research/areas/human-computer-interaction"
@@ -335,7 +335,7 @@
             { "text": "Successfully defended and passed my " },
             {
               "text": "Master's thesis",
-              "href": "https://www.linkedin.com/posts/sam-moradzadeh_im-thrilled-to-share-that-i-successfully-activity-7073060236219072512-GLol?utm_source=share&utm_medium=member_desktop"
+              "href": "https://www.linkedin.com/posts/sam-moradzadeh_im-thrilled-to-share-that-i-successfully-activity-7073060236219072512-GLol"
             },
             { "text": " at Penn State." }
           ]
@@ -347,7 +347,7 @@
             { "text": "Recipient of the " },
             {
               "text": "Distinguished Master's Thesis Award",
-              "href": "https://www.linkedin.com/posts/sam-moradzadeh_i-am-thrilled-to-announce-that-i-have-been-activity-7054677745334693888-XEsp?utm_source=share&utm_medium=member_desktop"
+              "href": "https://www.linkedin.com/posts/sam-moradzadeh_i-am-thrilled-to-announce-that-i-have-been-activity-7054677745334693888-XEsp"
             },
             { "text": "." }
           ]

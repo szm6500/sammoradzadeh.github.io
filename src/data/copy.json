@@ -28,7 +28,7 @@
   "research": {
     "title": "Research areas",
     "svgTitle": "Three connected research foundations",
-    "svgDescription": "Hover over a circle to explore its research foundation and concepts. Select a circle to keep its foundation visible."
+    "svgDescription": "Select a circle and move toward a neighboring circle—or choose an intersection directly—to explore research concepts and matching publications."
   },
   "selectedExperience": {
     "title": "Selected experience",
@@ -48,11 +48,6 @@
     "description": "Peer-reviewed research on human-AI collaboration, socio-technical systems, and empirical evaluation.",
     "types": ["Conference papers", "Journal articles", "Posters & workshops"]
   },
-  "skills": {
-    "title": "Technical skills",
-    "help": "A mixed-methods toolkit"
-  },
-  "education": "Education",
   "news": "News & attending",
   "socials": [
     {

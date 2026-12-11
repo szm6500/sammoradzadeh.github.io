@@ -6,14 +6,14 @@ export default function PortraitPlaceholder() {
       aria-label="Profile photo placeholder"
     >
       <defs>
-        <lineargradient id="portrait-bg" x2="1" y2="1">
+        <linearGradient id="portrait-bg" x2="1" y2="1">
           <stop stopColor="#e7ecf2" />
           <stop offset="1" stopColor="#dce5ed" />
-        </lineargradient>
-        <lineargradient id="portrait-shape" x2="0" y2="1">
+        </linearGradient>
+        <linearGradient id="portrait-shape" x2="0" y2="1">
           <stop stopColor="#b7c5d3" />
           <stop offset="1" stopColor="#a4b5c7" />
-        </lineargradient>
+        </linearGradient>
         <pattern
           id="portrait-grid"
           width="26"

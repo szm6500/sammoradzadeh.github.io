@@ -13,20 +13,40 @@ export function AuthorList({ authors }) {
   ));
 }
 
-function ResourceLink({ publication, kind, label, onCitation }) {
-  if (kind === "bibtex")
-    return (
-      <button
-        className="resource-link"
-        disabled={!publication.bibtex}
-        title={publication.bibtex ? undefined : "Citation not yet available"}
-        aria-label={`${label} for ${publication.title || publication.label}`}
-        onClick={() => onCitation(publication)}
-      >
-        {label}
-      </button>
-    );
-  const href = resourceUrl(publication[kind]);
+export function PublicationRecognition({ publication }) {
+  if (
+    !publication.acceptanceRate &&
+    !(publication.awards?.length > 0) &&
+    !(publication.highlights?.length > 0)
+  )
+    return null;
+  return (
+    <div className="publication-recognition">
+      {publication.acceptanceRate && (
+        <span className="acceptance-rate">
+          {publication.acceptanceRate} acceptance rate
+        </span>
+      )}
+      {publication.awards?.map((award) => (
+        <span className="publication-award" key={award}>
+          <Icon name="award" />
+          Award · {award}
+        </span>
+      ))}
+      {publication.highlights?.map((highlight) => (
+        <span className="publication-highlight" key={highlight}>
+          {highlight}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function DocumentLink({ publication }) {
+  const pdf = resourceUrl(publication.pdf);
+  const scholar = !pdf ? resourceUrl(publication.scholar) : "";
+  const href = pdf || scholar;
+  const label = pdf ? "PDF" : scholar ? "Scholar" : "PDF";
   return href ? (
     <a
       className="resource-link"
@@ -42,10 +62,10 @@ function ResourceLink({ publication, kind, label, onCitation }) {
     <button
       className="resource-link"
       disabled
-      title={`${label} not yet available`}
-      aria-label={`${label} not yet available`}
+      title="PDF not yet available"
+      aria-label="PDF not yet available"
     >
-      {label}
+      PDF
     </button>
   );
 }
@@ -94,42 +114,21 @@ export default function PublicationList({
               {!publication.title && (
                 <span className="placeholder-label">Topic placeholder</span>
               )}
-              {(publication.acceptanceRate ||
-                publication.awards?.length > 0 ||
-                publication.highlights?.length > 0) && (
-                <div className="publication-recognition">
-                  {publication.acceptanceRate && (
-                    <span className="acceptance-rate">
-                      {publication.acceptanceRate} acceptance rate
-                    </span>
-                  )}
-                  {publication.awards?.map((award) => (
-                    <span className="publication-award" key={award}>
-                      <Icon name="award" />
-                      Award · {award}
-                    </span>
-                  ))}
-                  {publication.highlights?.map((highlight) => (
-                    <span className="publication-highlight" key={highlight}>
-                      {highlight}
-                    </span>
-                  ))}
-                </div>
-              )}
+              <PublicationRecognition publication={publication} />
             </div>
             <div className="publication-actions">
-              {[
-                ["pdf", "PDF"],
-                ["bibtex", "LaTeX"],
-              ].map(([kind, label]) => (
-                <ResourceLink
-                  key={kind}
-                  publication={publication}
-                  kind={kind}
-                  label={label}
-                  onCitation={onCitation}
-                />
-              ))}
+              <DocumentLink publication={publication} />
+              <button
+                className="resource-link"
+                disabled={!publication.bibtex}
+                title={
+                  publication.bibtex ? undefined : "Citation not yet available"
+                }
+                aria-label={`LaTeX for ${publication.title || publication.label}`}
+                onClick={() => onCitation(publication)}
+              >
+                LaTeX
+              </button>
             </div>
           </article>
         );

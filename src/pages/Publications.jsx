@@ -31,7 +31,12 @@ function filterFromUrl() {
   return group?.terms.includes(value) ? { dimension, value } : null;
 }
 
-export default function Publications({ activeTab, onCitation, pulseId }) {
+export default function Publications({
+  activeTab,
+  routeVersion,
+  onCitation,
+  pulseId,
+}) {
   const [activeType, setActiveType] = useState("all");
   const [activeDimension, setActiveDimension] = useState(null);
 
@@ -45,7 +50,7 @@ export default function Publications({ activeTab, onCitation, pulseId }) {
     if (activeTab !== "publications") return;
     setActiveType("all");
     setActiveDimension(filterFromUrl());
-  }, [activeTab]);
+  }, [activeTab, routeVersion]);
 
   const filteredPublications = publications.filter((publication) => {
     const matchesType =
@@ -128,8 +133,11 @@ export default function Publications({ activeTab, onCitation, pulseId }) {
                   setDimensionFilter(null, null);
                   return;
                 }
-                const [dimension, value] = event.target.value.split(":");
-                setDimensionFilter(dimension, value);
+                const sep = event.target.value.indexOf(":");
+                setDimensionFilter(
+                  event.target.value.slice(0, sep),
+                  event.target.value.slice(sep + 1),
+                );
               }}
             >
               <option value="">All research dimensions</option>
@@ -161,7 +169,7 @@ export default function Publications({ activeTab, onCitation, pulseId }) {
       )}
       {filteredPublications.length === 0 && (
         <p className="publication-empty" role="status">
-          No publications are tagged with this dimension yet.
+          No publications match the current filters.
         </p>
       )}
       {years.map((year) => {

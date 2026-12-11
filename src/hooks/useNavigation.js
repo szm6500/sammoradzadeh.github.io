@@ -132,7 +132,9 @@ export default function useNavigation(initialTab = "home") {
       target.focus({ preventScroll: true });
       if (
         target.classList.contains("research-card") ||
-        target.classList.contains("publication-card")
+        target.classList.contains("publication-card") ||
+        target.classList.contains("project-card") ||
+        target.classList.contains("experience-row")
       ) {
         setPulseId(id);
         timeout = setTimeout(() => setPulseId(null), 2900);

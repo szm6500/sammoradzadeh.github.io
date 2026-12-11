@@ -11,7 +11,8 @@ import About from "./pages/About";
 import useNavigation from "./hooks/useNavigation";
 
 export default function App({ initialTab = "home" }) {
-  const { activeTab, navigate, pulseId, hydrated } = useNavigation(initialTab);
+  const { activeTab, navigate, route, pulseId, hydrated } =
+    useNavigation(initialTab);
   const [citation, setCitation] = useState(null);
   useEffect(() => {
     const tab = copy.tabs.find((item) => item.id === activeTab);
@@ -25,10 +26,11 @@ export default function App({ initialTab = "home" }) {
         onCitation={setCitation}
       />
     ),
-    projects: <Projects active={activeTab === "projects"} />,
+    projects: <Projects active={activeTab === "projects"} pulseId={pulseId} />,
     publications: (
       <Publications
         activeTab={activeTab}
+        routeVersion={route.version}
         onCitation={setCitation}
         pulseId={pulseId}
       />
@@ -50,10 +52,8 @@ export default function App({ initialTab = "home" }) {
               id={tab.id}
               role="tabpanel"
               aria-labelledby={`tab-${tab.id}`}
-              tabIndex={0}
               hidden={activeTab !== tab.id}
             >
-              {/* Each prerendered page carries only its own tab; the rest mount on load. */}
               {(hydrated || tab.id === initialTab) && pages[tab.id]}
             </section>
           ))}

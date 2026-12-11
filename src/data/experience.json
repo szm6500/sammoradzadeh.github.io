@@ -1,6 +1,7 @@
 [
   {
     "id": "experience-whil",
+    "projectId": "whi-clinical-ai",
     "org": "Wellbeing & Health Innovation Lab (Penn State)",
     "role": "Doctoral Researcher",
     "date": "Aug 2024 – Present",
@@ -8,6 +9,7 @@
   },
   {
     "id": "experience-las",
+    "projectId": "las-workflow-modeling",
     "org": "Laboratory for Analytic Sciences (NC State)",
     "role": "UX Research Scientist",
     "date": "May 2025 – Dec 2025",
@@ -15,6 +17,7 @@
   },
   {
     "id": "experience-wtw",
+    "projectId": "wtw-analytics-ai",
     "org": "Willis Towers Watson (WTW)",
     "role": "UX Research Intern",
     "date": "Jun 2025 – Aug 2025",
@@ -22,6 +25,7 @@
   },
   {
     "id": "experience-cie",
+    "projectId": "cie-vr-systems",
     "org": "Center for Immersive Experiences (Penn State)",
     "role": "Virtual Reality Developer",
     "date": "May 2022 – Jul 2022",
