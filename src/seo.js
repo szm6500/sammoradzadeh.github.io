@@ -25,9 +25,23 @@ const sameAs = [
   "https://www.wikidata.org/wiki/Q130826613",
   "https://ist.psu.edu/directory/szm6500",
   "https://scholar.google.com/citations?user=Q_BC5_4AAAAJ",
+  "https://dblp.org/pid/374/8551",
+  "https://dl.acm.org/profile/99661214758",
+  "https://www.semanticscholar.org/author/1742321510",
+  "https://openalex.org/A5034643154",
   "https://github.com/szm6500",
   "https://www.linkedin.com/in/sam-moradzadeh/",
 ];
+
+const pennState = {
+  "@type": "CollegeOrUniversity",
+  name: "Pennsylvania State University",
+  url: "https://www.psu.edu",
+  sameAs: [
+    "https://en.wikipedia.org/wiki/Pennsylvania_State_University",
+    "https://www.wikidata.org/wiki/Q739627",
+  ],
+};
 
 function person(siteUrl) {
   return {
@@ -40,15 +54,25 @@ function person(siteUrl) {
     description:
       "Ph.D. candidate in Informatics at Penn State researching human-centered AI, large language models, and decision-support systems for digital health and high-stakes professional work.",
     url: siteUrl,
-    image: `${siteUrl}assets/profile-photo.jpg`,
-    affiliation: {
-      "@type": "CollegeOrUniversity",
-      name: "Pennsylvania State University",
-      url: "https://www.psu.edu",
+    image: {
+      "@type": "ImageObject",
+      url: `${siteUrl}assets/profile-photo.jpg`,
+      width: 800,
+      height: 800,
+      caption: profile.name,
     },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Pennsylvania State University",
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "ORCID",
+      value: "0000-0001-6221-1426",
+    },
+    affiliation: pennState,
+    alumniOf: pennState,
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "degree",
+      name: "Master of Science in Computational Design",
+      recognizedBy: pennState,
     },
     knowsAbout: [
       "Human-Computer Interaction",
@@ -87,19 +111,44 @@ export const pages = [
 
 function tabHead(tab, url, siteUrl) {
   const { title, description } = copy.tabs.find((item) => item.id === tab);
+  const websiteId = `${siteUrl}#website`;
+  const personId = `${siteUrl}#sam-moradzadeh`;
   const jsonLd =
     tab === "home"
       ? {
           "@context": "https://schema.org",
-          "@type": "ProfilePage",
-          mainEntity: person(siteUrl),
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": websiteId,
+              name: profile.name,
+              url: siteUrl,
+              author: { "@id": personId },
+            },
+            {
+              "@type": "ProfilePage",
+              "@id": `${url}#webpage`,
+              name: title,
+              url,
+              isPartOf: { "@id": websiteId },
+              mainEntity: person(siteUrl),
+            },
+          ],
         }
       : {
           "@context": "https://schema.org",
-          "@type": tab === "publications" ? "CollectionPage" : "WebPage",
+          "@type":
+            tab === "publications"
+              ? "CollectionPage"
+              : tab === "about"
+                ? "AboutPage"
+                : "WebPage",
           name: title,
           url,
-          about: { "@id": `${siteUrl}#sam-moradzadeh` },
+          isPartOf: { "@id": websiteId },
+          ...(tab === "about"
+            ? { mainEntity: { "@id": personId } }
+            : { about: { "@id": personId } }),
         };
   return {
     title,

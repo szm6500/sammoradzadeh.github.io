@@ -300,6 +300,41 @@ it("gives each paper with an abstract its own page and Scholar tags", () => {
   );
 });
 
+it("emits linked Knowledge Graph structured data for home and about pages", () => {
+  const homeHead = renderHead(
+    { path: "/", tab: "home" },
+    "https://example.com/",
+  );
+  const homeLd = JSON.parse(
+    homeHead.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1],
+  );
+  const profilePage = homeLd["@graph"].find(
+    (node) => node["@type"] === "ProfilePage",
+  );
+  expect(profilePage.mainEntity.identifier.value).toBe("0000-0001-6221-1426");
+  expect(profilePage.mainEntity.sameAs).toEqual(
+    expect.arrayContaining([
+      "https://dblp.org/pid/374/8551",
+      "https://dl.acm.org/profile/99661214758",
+      "https://www.semanticscholar.org/author/1742321510",
+      "https://openalex.org/A5034643154",
+    ]),
+  );
+  expect(profilePage.mainEntity.affiliation.sameAs).toContain(
+    "https://www.wikidata.org/wiki/Q739627",
+  );
+
+  const aboutHead = renderHead(
+    { path: "/about/", tab: "about" },
+    "https://example.com/",
+  );
+  const aboutLd = JSON.parse(
+    aboutHead.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1],
+  );
+  expect(aboutLd["@type"]).toBe("AboutPage");
+  expect(aboutLd.mainEntity["@id"]).toBe("https://example.com/#sam-moradzadeh");
+});
+
 it("exposes a keyboard-accessible mobile navigation menu", async () => {
   const user = userEvent.setup();
   render(<App />);

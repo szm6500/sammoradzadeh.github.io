@@ -61,6 +61,11 @@
       "icon": "graduation-cap"
     },
     {
+      "key": "orcid",
+      "label": "ORCID",
+      "icon": "orcid"
+    },
+    {
       "key": "github",
       "label": "GitHub",
       "icon": "github"
